@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+        CipherWatch Code Scanner
+    </title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+
+        CIPHERWATCH
+
+    </div>
+
+    <p class="subtitle">
+
+        Source Code Crypto Scanner
+
+    </p>
+
+    <div class="dashboard-card">
+
+        <form
+            action="/scan_code"
+            method="POST"
+            enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="zipfile"
+                required>
+
+            <button type="submit">
+
+                ANALYZE PROJECT
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <a href="/">
+
+        ← Back Home
+
+    </a>
+
+    {% if findings is defined %}
+
+    <div class="dashboard-card">
+
+        <h2>
+
+            Quantum Readiness
+
+        </h2>
+
+        <div class="score">
+
+            {{ score }}%
+
+        </div>
+
+        <div class="progress">
+
+            <div
+                class="progress-fill"
+                style="width: {{ score }}%;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h2>
+
+            Scan Results
+
+        </h2>
+
+        <p>
+
+            Findings:
+            {{ findings|length }}
+
+        </p>
+
+        {% if findings|length == 0 %}
+
+            <div class="success">
+
+                No cryptographic
+                vulnerabilities detected.
+
+            </div>
+
+        {% endif %}
+
+        {% if findings|length > 0 %}
+
+        <table>
+
+            <tr>
+
+                <th>File</th>
+                <th>Algorithm</th>
+                <th>Risk</th>
+
+            </tr>
+
+            {% for item in findings %}
+
+            <tr>
+
+                <td>{{ item.file }}</td>
+
+                <td>{{ item.algorithm }}</td>
+
+                <td>{{ item.risk }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

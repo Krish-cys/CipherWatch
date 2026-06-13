@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Scan Results</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+
+        CIPHERWATCH
+
+    </div>
+
+    <h2>
+
+        Website Security Report
+
+    </h2>
+
+    {% if error %}
+
+        <div class="danger">
+
+            {{ error }}
+
+        </div>
+
+    {% else %}
+
+    <div class="card-grid">
+
+        <div class="info-card">
+
+            <h3>Target</h3>
+
+            <p>{{ result.hostname }}</p>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>TLS Version</h3>
+
+            <p>{{ result.tls_version }}</p>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>Algorithm</h3>
+
+            <p>{{ result.algorithm }}</p>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>Key Size</h3>
+
+            <p>{{ result.key_size }}</p>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h3>
+
+            Quantum Threat Level
+
+        </h3>
+
+        <div class="risk">
+
+            {{ result.risk }}
+
+        </div>
+
+        <hr>
+
+        <h3>
+
+            PQC Recommendation
+
+        </h3>
+
+        <p>
+
+            {{ result.recommendation }}
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">
+
+        ← Back Home
+
+    </a>
+
+</div>
+
+</body>
+</html>
